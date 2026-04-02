@@ -1,0 +1,231 @@
+@{
+    ViewData["Title"] = "ตะกร้าสินค้า - StudShop";
+}
+
+<!-- Breadcrumb -->
+<nav class="bg-gray-50 py-3">
+    <div class="container mx-auto px-4">
+        <div class="flex items-center space-x-2 text-sm">
+            <a href="/" class="text-gray-500 hover:text-gray-700">หน้าแรก</a>
+            <span class="text-gray-500">/</span>
+            <span class="text-gray-900">ตะกร้าสินค้า</span>
+        </div>
+    </div>
+</nav>
+
+<!-- Cart Content -->
+<div class="container mx-auto px-4 py-8">
+    <!-- Header -->
+    <div class="mb-8">
+        <h1 class="text-3xl font-bold text-gray-900 mb-2">ตะกร้าสินค้า</h1>
+        <p class="text-gray-600">มีสินค้า 2 รายการในตะกร้า</p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <!-- Cart Items -->
+        <div class="lg:col-span-2 space-y-4">
+            <!-- Cart Item 1 -->
+            <div class="bg-white p-6 rounded-lg shadow-sm">
+                <div class="flex items-start space-x-4">
+                    <img src="https://via.placeholder.com/100x100" alt="Nike Mercurial Superfly" class="w-24 h-24 object-cover rounded-lg">
+                    
+                    <div class="flex-1">
+                        <div class="flex justify-between mb-2">
+                            <div>
+                                <h3 class="font-semibold text-gray-900">Nike Mercurial Superfly 9</h3>
+                                <p class="text-sm text-gray-600">Nike</p>
+                                <div class="flex items-center gap-4 mt-2">
+                                    <span class="text-sm bg-gray-100 text-gray-700 px-2 py-1 rounded">ไซส์: 42</span>
+                                    <span class="text-sm bg-gray-100 text-gray-700 px-2 py-1 rounded">หญ้าเทียม (AG)</span>
+                                </div>
+                            </div>
+                            <button class="text-gray-400 hover:text-red-600">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                                </svg>
+                            </button>
+                        </div>
+
+                        <div class="flex items-center justify-between mt-4">
+                            <div class="flex items-center space-x-2">
+                                <button class="p-1 border border-gray-300 rounded hover:bg-gray-100">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 12H4"></path>
+                                    </svg>
+                                </button>
+                                <span class="w-12 text-center font-medium">1</span>
+                                <button class="p-1 border border-gray-300 rounded hover:bg-gray-100">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+                                    </svg>
+                                </button>
+                            </div>
+                            
+                            <div class="text-right">
+                                <div class="text-lg font-bold text-blue-600">฿3,299</div>
+                                <div class="text-sm text-gray-500 line-through">฿3,999</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cart Item 2 -->
+            <div class="bg-white p-6 rounded-lg shadow-sm">
+                <div class="flex items-start space-x-4">
+                    <img src="https://via.placeholder.com/100x100" alt="Adidas Predator" class="w-24 h-24 object-cover rounded-lg">
+                    
+                    <div class="flex-1">
+                        <div class="flex justify-between mb-2">
+                            <div>
+                                <h3 class="font-semibold text-gray-900">Adidas Predator Edge.1</h3>
+                                <p class="text-sm text-gray-600">Adidas</p>
+                                <div class="flex items-center gap-4 mt-2">
+                                    <span class="text-sm bg-gray-100 text-gray-700 px-2 py-1 rounded">ไซส์: 41</span>
+                                    <span class="text-sm bg-gray-100 text-gray-700 px-2 py-1 rounded">หญ้าจริง (FG)</span>
+                                </div>
+                            </div>
+                            <button class="text-gray-400 hover:text-red-600">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                                </svg>
+                            </button>
+                        </div>
+
+                        <div class="flex items-center justify-between mt-4">
+                            <div class="flex items-center space-x-2">
+                                <button class="p-1 border border-gray-300 rounded hover:bg-gray-100">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 12H4"></path>
+                                    </svg>
+                                </button>
+                                <span class="w-12 text-center font-medium">2</span>
+                                <button class="p-1 border border-gray-300 rounded hover:bg-gray-100">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+                                    </svg>
+                                </button>
+                            </div>
+                            
+                            <div class="text-right">
+                                <div class="text-lg font-bold text-blue-600">฿5,798</div>
+                                <div class="text-sm text-gray-500 line-through">฿6,998</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Order Summary -->
+        <div class="lg:col-span-1">
+            <div class="bg-white p-6 rounded-lg shadow-sm sticky top-6">
+                <h2 class="text-xl font-semibold text-gray-900 mb-6">สรุปคำสั่งซื้อ</h2>
+                
+                <div class="space-y-4 mb-6">
+                    <div class="flex justify-between text-gray-600">
+                        <span>ยอดรวม (3 ชิ้น)</span>
+                        <span>฿9,097</span>
+                    </div>
+                    
+                    <div class="flex justify-between text-green-600">
+                        <span>ส่วนลด (WELCOME2024)</span>
+                        <span>-฿1,365</span>
+                    </div>
+                    
+                    <div class="flex justify-between text-gray-600">
+                        <span>ค่าจัดส่ง</span>
+                        <span>ฟรี</span>
+                    </div>
+                    
+                    <div class="text-sm text-green-600">
+                        ✓ จัดส่งฟรีเมื่อซื้อครบ 1,000 บาท
+                    </div>
+                    
+                    <div class="border-t pt-4">
+                        <div class="flex justify-between text-lg font-bold text-gray-900">
+                            <span>ยอดรวมทั้งหมด</span>
+                            <span class="text-blue-600">฿7,732</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Promo Code -->
+                <div class="mb-6">
+                    <h3 class="font-medium text-gray-900 mb-3">รหัสคูปอง</h3>
+                    <div class="flex space-x-2">
+                        <input type="text" value="WELCOME2024" placeholder="กรอกรหัสคูปอง" class="flex-1 px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        <button class="border border-gray-300 rounded-lg px-4 py-2 hover:bg-gray-50">ใช้</button>
+                    </div>
+                </div>
+
+                <!-- Checkout Button -->
+                <a href="/Shop/Checkout" class="w-full bg-blue-600 text-white py-3 text-center block rounded-lg font-semibold hover:bg-blue-700">
+                    ดำเนินการชำระเงิน
+                </a>
+
+                <!-- Security Info -->
+                <div class="mt-6 text-center text-sm text-gray-600">
+                    <div class="flex items-center justify-center space-x-2 mb-2">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h1m8-1a1 1 0 01-1 1H9m4-1V8a1 1 0 011-1h2.586a1 1 0 01.707.293l3.414 3.414a1 1 0 01.293.707V16a1 1 0 01-1 1h-1m-6-1a1 1 0 001 1h1M5 17a2 2 0 104 0m-4 0a2 2 0 114 0m6 0a2 2 0 104 0m-4 0a2 2 0 114 0"></path>
+                        </svg>
+                        <span>จัดส่งเร็วปลอดภัย</span>
+                    </div>
+                    <div class="flex items-center justify-center space-x-2">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+                        </svg>
+                        <span>ของแท้ 100%</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recommended Products -->
+    <div class="mt-12">
+        <h2 class="text-xl font-semibold text-gray-900 mb-6">สินค้าที่แนะนำ</h2>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <!-- Recommended Product 1 -->
+            <div class="bg-white overflow-hidden rounded-lg shadow-sm hover:shadow-lg transition-shadow">
+                <img src="https://via.placeholder.com/200x200" alt="Recommended product" class="w-full h-32 object-cover">
+                <div class="p-4">
+                    <h3 class="font-medium text-gray-900 text-sm mb-1 line-clamp-2">รองเท้าสตั๊ดแนะนำ 1</h3>
+                    <div class="text-sm text-gray-600 mb-2">แบรนด์</div>
+                    <div class="text-lg font-bold text-blue-600">฿2,999</div>
+                </div>
+            </div>
+            
+            <!-- Recommended Product 2 -->
+            <div class="bg-white overflow-hidden rounded-lg shadow-sm hover:shadow-lg transition-shadow">
+                <img src="https://via.placeholder.com/200x200" alt="Recommended product" class="w-full h-32 object-cover">
+                <div class="p-4">
+                    <h3 class="font-medium text-gray-900 text-sm mb-1 line-clamp-2">รองเท้าสตั๊ดแนะนำ 2</h3>
+                    <div class="text-sm text-gray-600 mb-2">แบรนด์</div>
+                    <div class="text-lg font-bold text-blue-600">฿2,899</div>
+                </div>
+            </div>
+            
+            <!-- Recommended Product 3 -->
+            <div class="bg-white overflow-hidden rounded-lg shadow-sm hover:shadow-lg transition-shadow">
+                <img src="https://via.placeholder.com/200x200" alt="Recommended product" class="w-full h-32 object-cover">
+                <div class="p-4">
+                    <h3 class="font-medium text-gray-900 text-sm mb-1 line-clamp-2">รองเท้าสตั๊ดแนะนำ 3</h3>
+                    <div class="text-sm text-gray-600 mb-2">แบรนด์</div>
+                    <div class="text-lg font-bold text-blue-600">฿2,799</div>
+                </div>
+            </div>
+            
+            <!-- Recommended Product 4 -->
+            <div class="bg-white overflow-hidden rounded-lg shadow-sm hover:shadow-lg transition-shadow">
+                <img src="https://via.placeholder.com/200x200" alt="Recommended product" class="w-full h-32 object-cover">
+                <div class="p-4">
+                    <h3 class="font-medium text-gray-900 text-sm mb-1 line-clamp-2">รองเท้าสตั๊ดแนะนำ 4</h3>
+                    <div class="text-sm text-gray-600 mb-2">แบรนด์</div>
+                    <div class="text-lg font-bold text-blue-600">฿2,699</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

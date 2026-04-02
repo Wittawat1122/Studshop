@@ -1,0 +1,378 @@
+@{
+    ViewData["Title"] = "สินค้าทั้งหมด - StudShop";
+}
+
+<!-- Breadcrumb -->
+<nav class="bg-gray-50 py-3">
+    <div class="container mx-auto px-4">
+        <div class="flex items-center space-x-2 text-sm">
+            <a href="/" class="text-gray-500 hover:text-gray-700">หน้าแรก</a>
+            <span class="text-gray-500">/</span>
+            <span class="text-gray-900">สินค้า</span>
+        </div>
+    </div>
+</nav>
+
+<!-- Main Content -->
+<div class="container mx-auto px-4 py-8">
+    <!-- Header -->
+    <div class="mb-8">
+        <h1 class="text-3xl font-bold text-gray-900 mb-2">สินค้าทั้งหมด</h1>
+        <p class="text-gray-600">คัดสรรค์รองเท้าสตั๊ดคุณภาพดีเยี่ยมสำหรับคุณ</p>
+    </div>
+
+    <!-- Search and Filter Bar -->
+    <div class="bg-white rounded-lg shadow-sm p-4 mb-6">
+        <div class="flex flex-col lg:flex-row gap-4">
+            <div class="flex-1">
+                <div class="relative">
+                    <svg class="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                    </svg>
+                    <input type="text" placeholder="ค้นหาสินค้า..." class="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+            </div>
+            
+            <div class="flex gap-2">
+                <select class="px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    <option>ชื่อสินค้า</option>
+                    <option>ราคา: ต่ำ-สูง</option>
+                    <option>ราคา: สูง-ต่ำ</option>
+                    <option>คะแนนสูงสุด</option>
+                    <option>สินค้าใหม่</option>
+                </select>
+                
+                <button class="border border-gray-300 rounded-lg px-4 py-2 hover:bg-gray-50 flex items-center gap-2">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"></path>
+                    </svg>
+                    ตัวกรอง
+                    <span class="bg-blue-600 text-white text-xs px-2 py-1 rounded-full">2</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Filters Panel (Hidden by default) -->
+        <div class="mt-4 pt-4 border-t border-gray-200 hidden">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">แบรนด์</label>
+                    <select class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        <option>ทั้งหมด</option>
+                        <option>Nike</option>
+                        <option>Adidas</option>
+                        <option>Puma</option>
+                        <option>Mizuno</option>
+                        <option>Under Armour</option>
+                        <option>New Balance</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">ประเภทสนาม</label>
+                    <select class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        <option>ทั้งหมด</option>
+                        <option>หญ้าจริง (FG)</option>
+                        <option>หญ้าเทียม (AG)</option>
+                        <option>หญ้าสั้น (TF)</option>
+                        <option>ในสนาม (IC)</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">ช่วงราคา: ฿0 - ฿5000</label>
+                    <div class="flex gap-2">
+                        <input type="number" min="0" max="5000" placeholder="ต่ำสุด" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        <input type="number" min="0" max="5000" placeholder="สูงสุด" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex justify-end mt-4">
+                <button class="border border-gray-300 rounded-lg px-4 py-2 hover:bg-gray-50">ล้างตัวกรอง</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Results Count -->
+    <div class="flex justify-between items-center mb-6">
+        <p class="text-gray-600">พบ 8 รายการ</p>
+    </div>
+
+    <!-- Products Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Product 1 -->
+        <div class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow">
+            <div class="relative">
+                <a href="/Shop/Product/1">
+                    <img src="https://via.placeholder.com/300x300" alt="Nike Mercurial Superfly" class="w-full h-48 object-cover">
+                </a>
+                <span class="absolute top-2 right-2 bg-red-500 text-white px-2 py-1 rounded text-sm font-semibold">-18%</span>
+                <span class="absolute top-2 left-2 bg-green-500 text-white px-2 py-1 rounded text-sm font-semibold">ใหม่</span>
+            </div>
+            <div class="p-4">
+                <div class="text-sm text-gray-500 mb-1">Nike</div>
+                <a href="/Shop/Product/1" class="font-semibold text-gray-900 mb-2 line-clamp-2 hover:text-blue-600 block">
+                    Nike Mercurial Superfly 9
+                </a>
+                <div class="flex items-center mb-2">
+                    <div class="text-yellow-400">★★★★★</div>
+                    <span class="text-sm text-gray-600 ml-2">4.8</span>
+                </div>
+                <div class="flex items-center justify-between mb-3">
+                    <div>
+                        <span class="text-lg font-bold text-blue-600">฿3,299</span>
+                        <span class="text-sm text-gray-500 line-through ml-2">฿3,999</span>
+                    </div>
+                </div>
+                <div class="flex items-center justify-between">
+                    <span class="text-xs bg-gray-100 text-gray-700 px-2 py-1 rounded">หญ้าเทียม (AG)</span>
+                    <button class="bg-blue-600 text-white p-2 rounded hover:bg-blue-700">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Product 2 -->
+        <div class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow">
+            <div class="relative">
+                <a href="/Shop/Product/2">
+                    <img src="https://via.placeholder.com/300x300" alt="Adidas Predator" class="w-full h-48 object-cover">
+                </a>
+                <span class="absolute top-2 right-2 bg-red-500 text-white px-2 py-1 rounded text-sm font-semibold">-17%</span>
+            </div>
+            <div class="p-4">
+                <div class="text-sm text-gray-500 mb-1">Adidas</div>
+                <a href="/Shop/Product/2" class="font-semibold text-gray-900 mb-2 line-clamp-2 hover:text-blue-600 block">
+                    Adidas Predator Edge.1
+                </a>
+                <div class="flex items-center mb-2">
+                    <div class="text-yellow-400">★★★★☆</div>
+                    <span class="text-sm text-gray-600 ml-2">4.6</span>
+                </div>
+                <div class="flex items-center justify-between mb-3">
+                    <div>
+                        <span class="text-lg font-bold text-blue-600">฿2,899</span>
+                        <span class="text-sm text-gray-500 line-through ml-2">฿3,499</span>
+                    </div>
+                </div>
+                <div class="flex items-center justify-between">
+                    <span class="text-xs bg-gray-100 text-gray-700 px-2 py-1 rounded">หญ้าจริง (FG)</span>
+                    <button class="bg-blue-600 text-white p-2 rounded hover:bg-blue-700">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Product 3 -->
+        <div class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow">
+            <div class="relative">
+                <a href="/Shop/Product/3">
+                    <img src="https://via.placeholder.com/300x300" alt="Puma Future" class="w-full h-48 object-cover">
+                </a>
+                <span class="absolute top-2 right-2 bg-red-500 text-white px-2 py-1 rounded text-sm font-semibold">-13%</span>
+            </div>
+            <div class="p-4">
+                <div class="text-sm text-gray-500 mb-1">Puma</div>
+                <a href="/Shop/Product/3" class="font-semibold text-gray-900 mb-2 line-clamp-2 hover:text-blue-600 block">
+                    Puma Future Z 1.4
+                </a>
+                <div class="flex items-center mb-2">
+                    <div class="text-yellow-400">★★★★☆</div>
+                    <span class="text-sm text-gray-600 ml-2">4.7</span>
+                </div>
+                <div class="flex items-center justify-between mb-3">
+                    <div>
+                        <span class="text-lg font-bold text-blue-600">฿2,599</span>
+                        <span class="text-sm text-gray-500 line-through ml-2">฿2,999</span>
+                    </div>
+                </div>
+                <div class="flex items-center justify-between">
+                    <span class="text-xs bg-gray-100 text-gray-700 px-2 py-1 rounded">หญ้าเทียม (AG)</span>
+                    <button class="bg-blue-600 text-white p-2 rounded hover:bg-blue-700">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Product 4 -->
+        <div class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow">
+            <div class="relative">
+                <a href="/Shop/Product/4">
+                    <img src="https://via.placeholder.com/300x300" alt="Mizuno Morelia" class="w-full h-48 object-cover">
+                </a>
+                <span class="absolute top-2 right-2 bg-red-500 text-white px-2 py-1 rounded text-sm font-semibold">-19%</span>
+            </div>
+            <div class="p-4">
+                <div class="text-sm text-gray-500 mb-1">Mizuno</div>
+                <a href="/Shop/Product/4" class="font-semibold text-gray-900 mb-2 line-clamp-2 hover:text-blue-600 block">
+                    Mizuno Morelia Neo III
+                </a>
+                <div class="flex items-center mb-2">
+                    <div class="text-yellow-400">★★★★★</div>
+                    <span class="text-sm text-gray-600 ml-2">4.9</span>
+                </div>
+                <div class="flex items-center justify-between mb-3">
+                    <div>
+                        <span class="text-lg font-bold text-blue-600">฿3,499</span>
+                        <span class="text-sm text-gray-500 line-through ml-2">฿4,299</span>
+                    </div>
+                </div>
+                <div class="flex items-center justify-between">
+                    <span class="text-xs bg-gray-100 text-gray-700 px-2 py-1 rounded">หญ้าจริง (FG)</span>
+                    <button class="bg-blue-600 text-white p-2 rounded hover:bg-blue-700">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Product 5 -->
+        <div class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow">
+            <div class="relative">
+                <a href="/Shop/Product/5">
+                    <img src="https://via.placeholder.com/300x300" alt="Under Armour" class="w-full h-48 object-cover">
+                </a>
+                <span class="absolute top-2 right-2 bg-red-500 text-white px-2 py-1 rounded text-sm font-semibold">-15%</span>
+            </div>
+            <div class="p-4">
+                <div class="text-sm text-gray-500 mb-1">Under Armour</div>
+                <a href="/Shop/Product/5" class="font-semibold text-gray-900 mb-2 line-clamp-2 hover:text-blue-600 block">
+                    Under Armour Magnetico Pro
+                </a>
+                <div class="flex items-center mb-2">
+                    <div class="text-yellow-400">★★★★☆</div>
+                    <span class="text-sm text-gray-600 ml-2">4.5</span>
+                </div>
+                <div class="flex items-center justify-between mb-3">
+                    <div>
+                        <span class="text-lg font-bold text-blue-600">฿2,799</span>
+                        <span class="text-sm text-gray-500 line-through ml-2">฿3,299</span>
+                    </div>
+                </div>
+                <div class="flex items-center justify-between">
+                    <span class="text-xs bg-gray-100 text-gray-700 px-2 py-1 rounded">หญ้าสั้น (TF)</span>
+                    <button class="bg-blue-600 text-white p-2 rounded hover:bg-blue-700">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Product 6 -->
+        <div class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow">
+            <div class="relative">
+                <a href="/Shop/Product/6">
+                    <img src="https://via.placeholder.com/300x300" alt="New Balance" class="w-full h-48 object-cover">
+                </a>
+                <span class="absolute top-2 right-2 bg-red-500 text-white px-2 py-1 rounded text-sm font-semibold">-17%</span>
+            </div>
+            <div class="p-4">
+                <div class="text-sm text-gray-500 mb-1">New Balance</div>
+                <a href="/Shop/Product/6" class="font-semibold text-gray-900 mb-2 line-clamp-2 hover:text-blue-600 block">
+                    New Balance Tekela v4
+                </a>
+                <div class="flex items-center mb-2">
+                    <div class="text-yellow-400">★★★★☆</div>
+                    <span class="text-sm text-gray-600 ml-2">4.4</span>
+                </div>
+                <div class="flex items-center justify-between mb-3">
+                    <div>
+                        <span class="text-lg font-bold text-blue-600">฿2,399</span>
+                        <span class="text-sm text-gray-500 line-through ml-2">฿2,899</span>
+                    </div>
+                </div>
+                <div class="flex items-center justify-between">
+                    <span class="text-xs bg-gray-100 text-gray-700 px-2 py-1 rounded">ในสนาม (IC)</span>
+                    <button class="bg-blue-600 text-white p-2 rounded hover:bg-blue-700">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Product 7 -->
+        <div class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow">
+            <div class="relative">
+                <a href="/Shop/Product/7">
+                    <img src="https://via.placeholder.com/300x300" alt="Nike Phantom" class="w-full h-48 object-cover">
+                </a>
+                <span class="absolute top-2 right-2 bg-red-500 text-white px-2 py-1 rounded text-sm font-semibold">-16%</span>
+                <span class="absolute top-2 left-2 bg-green-500 text-white px-2 py-1 rounded text-sm font-semibold">ใหม่</span>
+            </div>
+            <div class="p-4">
+                <div class="text-sm text-gray-500 mb-1">Nike</div>
+                <a href="/Shop/Product/7" class="font-semibold text-gray-900 mb-2 line-clamp-2 hover:text-blue-600 block">
+                    Nike Phantom GX
+                </a>
+                <div class="flex items-center mb-2">
+                    <div class="text-yellow-400">★★★★☆</div>
+                    <span class="text-sm text-gray-600 ml-2">4.7</span>
+                </div>
+                <div class="flex items-center justify-between mb-3">
+                    <div>
+                        <span class="text-lg font-bold text-blue-600">฿3,599</span>
+                        <span class="text-sm text-gray-500 line-through ml-2">฿4,299</span>
+                    </div>
+                </div>
+                <div class="flex items-center justify-between">
+                    <span class="text-xs bg-gray-100 text-gray-700 px-2 py-1 rounded">หญ้าจริง (FG)</span>
+                    <button class="bg-blue-600 text-white p-2 rounded hover:bg-blue-700">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Product 8 -->
+        <div class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow">
+            <div class="relative">
+                <a href="/Shop/Product/8">
+                    <img src="https://via.placeholder.com/300x300" alt="Adidas Copa" class="w-full h-48 object-cover">
+                </a>
+                <span class="absolute top-2 right-2 bg-red-500 text-white px-2 py-1 rounded text-sm font-semibold">-17%</span>
+            </div>
+            <div class="p-4">
+                <div class="text-sm text-gray-500 mb-1">Adidas</div>
+                <a href="/Shop/Product/8" class="font-semibold text-gray-900 mb-2 line-clamp-2 hover:text-blue-600 block">
+                    Adidas Copa Pure
+                </a>
+                <div class="flex items-center mb-2">
+                    <div class="text-yellow-400">★★★★☆</div>
+                    <span class="text-sm text-gray-600 ml-2">4.6</span>
+                </div>
+                <div class="flex items-center justify-between mb-3">
+                    <div>
+                        <span class="text-lg font-bold text-blue-600">฿2,499</span>
+                        <span class="text-sm text-gray-500 line-through ml-2">฿2,999</span>
+                    </div>
+                </div>
+                <div class="flex items-center justify-between">
+                    <span class="text-xs bg-gray-100 text-gray-700 px-2 py-1 rounded">หญ้าจริง (FG)</span>
+                    <button class="bg-blue-600 text-white p-2 rounded hover:bg-blue-700">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
